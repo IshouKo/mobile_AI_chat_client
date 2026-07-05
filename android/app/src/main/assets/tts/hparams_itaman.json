@@ -1,0 +1,113 @@
+{
+    "keitaiso_mode": "keiyomi",
+    "pitch_mode": "pitch_energy_dur_trans2",
+    "tts_mode": "MBiSTFT",
+    "vocoder_mode": "vocoderfast",
+    "sampling_rate": 22050,
+    "emotion": null,
+    "mean_pitch": 240,
+    "std_pitch": 50,
+    "mean_intensity": 0.2,
+    "speaker_id": 0,
+    "tempo": 1.0,
+    "dict": {
+        "japa_dict_path": "assets/kiriyama_20260112_PED_small_unified/all_char_dict.tsv",
+        "alpha_yomi_dict_path": "assets/kiriyama_20260112_PED_small_unified/alpha_yomi_dict.tsv",
+        "yomi_dict_path": "assets/kiriyama_20260112_PED_small_unified/yomi_char_dict.tsv",
+        "hinshi_dict_path": "assets/kiriyama_20260112_PED_small_unified/hinshi_dict.tsv",
+        "total_dict_path": "assets/kiriyama_20260112_PED_small_unified/total_dict_300k.bin",
+        "pitch_dict_path": "assets/kiriyama_20260112_PED_small_unified/pitch_dict.tsv",
+        "kouho_dict_path": "assets/kiriyama_20260112_PED_small_unified/kouho_dict.tsv",
+        "suusi_dict_path": "assets/kiriyama_20260112_PED_small_unified/suusi_dict.tsv",
+        "weight_dict_path": "assets/kiriyama_20260112_PED_small_unified/weight_dict_300k.bin",
+        "emotion_dict_path": "assets/kiriyama_20260112_PED_small_unified/emotion_dict.tsv",
+        "user_dict_path": "assets/kiriyama_20260112_PED_small_unified/user_dict_test.tsv",
+        "name_dict_path": null,
+        "alkana_dict_path": "assets/kiriyama_20260112_PED_small_unified/alpha_read/alkana_data.txt",
+        "e2k_dict_path": "assets/kiriyama_20260112_PED_small_unified/alpha_read/cmudict-0.7b_baseform",
+        "user_remove_dict_path": null,
+        "version": 2,
+        "use_binary_dicts": true
+    },
+    "pitch_trans": {
+        "use_mean": true,
+        "use_std": true,
+        "mask_padding": false,
+        "fp16_run": false,
+        "d_model": 384,
+        "n_heads": 1,
+        "n_layers": 6,
+        "d_head": 64,
+        "kernel_size": 3,
+        "dropout": 0.1,
+        "dropatt": 0.1,
+        "hira_embed_dim": 32,
+        "hinshi_embed_dim": 16,
+        "dict_pitch_embed_dim": 12,
+        "acc_pitch_embed_dim": 4,
+        "japa_embed_dim": 320,
+        "postnet_in_ch": 385,
+        "postnet_out_ch": 1,
+        "checkpoint_path": "./resources/checkpoints/pitch_transformer_small.onnx"
+    },
+    "pitch_energy_dur_trans2": {
+        "pitch_prob_num": 18,
+        "energy_prob_num": 7,
+        "dur_prob_num": 13,
+        "total_prob_num": 38,
+        "prob_data_path": "assets/kiriyama_20260112_PED_small_unified/itaman/median_prob.bin",
+        "use_mean": true,
+        "use_std": true,
+        "mask_padding": false,
+        "fp16_run": false,
+        "d_model": 384,
+        "n_heads": 1,
+        "n_layers": 6,
+        "d_head": 64,
+        "kernel_size": 3,
+        "dropout": 0.1,
+        "dropatt": 0.1,
+        "hira_embed_dim": 32,
+        "hinshi_embed_dim": 16,
+        "dict_pitch_embed_dim": 12,
+        "acc_pitch_embed_dim": 4,
+        "japa_embed_dim": 320,
+        "postnet_in_ch": 385,
+        "postnet_out_ch": 1,
+        "checkpoint_path": "assets/kiriyama_20260112_PED_small_unified/20260112_PED_small.onnx"
+    },
+    "kei_bert": {
+        "checkpoint_path": "./resources/checkpoints/keibert_20240226.quant.onnx",
+        "info_max_num": 16
+    },
+    "yomi_bert": {
+        "checkpoint_path": "./resources/checkpoints/yomibert_20240226.quant.onnx"
+    },
+    "keiyomi_bert": {
+        "limit_kouho_japa_len": 10,
+        "limit_kouho_hira_len": 20,
+        "kouho_dim": 16,
+        "info_dim": 16,
+        "info_max_num": 16,
+        "checkpoint_path": "assets/kiriyama_20260112_PED_small_unified/20260112_keiyomibert_small_27050000.onnx"
+    },
+    "vocoderfast": {
+        "checkpoint_path": "./resources/checkpoints/tamura/20241221_vocoder_tamura_PED_FT_small_best.onnx"
+    },
+    "vocos": {
+        "checkpoint_path": "./resources/checkpoints/vocos_base.onnx"
+    },
+    "ttsfast": {
+        "checkpoint_path": "./resources/checkpoints/ttsfast_base_small.onnx"
+    },
+    "ttsfast_with_base": {
+        "checkpoint_path": "./resources/checkpoints/tamura/20241221_tts_tamura_PED_FT_small_best.onnx"
+    },
+    "MBiSTFT": {
+        "checkpoint_path": "assets/kiriyama_20260112_PED_small_unified/itaman/G_best.onnx"
+    },
+    "KeiPEDTransformer": {
+        "checkpoint_path": "assets/kiriyama_20260112_PED_small_unified/KeiPEDTransformer_checkpoint_best.onnx",
+        "style_path": "assets/kiriyama_20260112_PED_small_unified/average_style.bin"
+    }
+}

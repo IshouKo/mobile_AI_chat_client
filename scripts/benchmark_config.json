@@ -1,0 +1,20 @@
+{
+  "avatar_tap": {
+    "x": 540,
+    "y": 708
+  },
+  "input_tap": {
+    "x": 471,
+    "y": 2282
+  },
+  "send_tap": {
+    "x": 980,
+    "y": 2287
+  },
+  "screen_size": {
+    "width": 1080,
+    "height": 2424
+  },
+  "device": "Google Pixel 9 (Genymotion)",
+  "calibrated_at": "2026-02-24"
+}
